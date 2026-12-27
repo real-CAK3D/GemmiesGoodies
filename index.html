@@ -300,7 +300,10 @@ form.mail .pair input[type=date]{padding-inline:.6rem}
 .sticker:hover .ui,.sticker:focus-within .ui{display:flex}
 .sticker .ui button{padding:.25rem .4rem}
 #view .detail{width:min(94vw,62rem);max-height:90svh;overflow:auto;display:grid;gap:1.6rem;padding:clamp(1.1rem,3vw,2rem);border-radius:min(var(--radius),1.75rem);background:var(--panel);color:var(--ink);text-align:left;align-items:start}
-@media (min-width:760px){#view .detail:not(.post):has(.big){grid-template-columns:1.1fr .9fr}}
+#view .detail{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+#view .basket{overflow-wrap:anywhere}
+#view .detail img,#view .detail .still{max-width:100%}
+@media (min-width:760px){#view .detail:not(.post):has(.big){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
 #view .post{width:min(94vw,44rem)}
 #view .detail .big{position:relative;display:block;padding:0}
 #view .big>img{width:100%;max-height:62svh;object-fit:contain;border-radius:calc(var(--radius)*.5)}
@@ -308,7 +311,7 @@ form.mail .pair input[type=date]{padding-inline:.6rem}
 #view .info{display:block;padding:0}
 #view .info h2{font-size:clamp(1.5rem,4vw,2.3rem);margin:.3rem 0 .6rem}
 #view .info p{margin-bottom:.8rem}
-#view .info dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0 0 1rem}
+#view .info dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:.35rem 1rem;margin:0 0 1rem}
 #view .info dt,.sum dt{opacity:.8}#view .info dd,.sum dd{margin:0}
 #view .info .buy{display:flex;padding-top:.8rem;justify-content:flex-start}
 #view .btn{border-radius:min(var(--radius),2rem);background:var(--accent);color:var(--on-accent)}
@@ -316,12 +319,23 @@ form.mail .pair input[type=date]{padding-inline:.6rem}
 #view .thumbs button{padding:0;border-radius:.6rem;overflow:hidden;width:4rem;height:4rem;background:none}
 #view .thumbs button[aria-pressed=true]{outline:3px solid var(--accent)}
 #view .thumbs img{width:100%;height:100%;object-fit:cover;border-radius:0}
-#view .turn{justify-content:flex-start;gap:.5rem;padding-top:1.2rem}
+#view .turn button{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;padding:.65rem 1rem}
+#view .turn{flex-wrap:wrap;justify-content:flex-start;gap:.5rem;padding-top:1.2rem}
 #view .turn button{background:color-mix(in srgb,var(--ink) 10%,transparent);color:inherit}
 .rate .i{color:var(--accent);fill:currentColor}
 #view .sum{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;margin:0}
+#view .basket :is(input,select,textarea),#view .choice{width:100%;min-width:0;max-width:100%}
+#view .basket .line span,#view .basket .line b{min-width:0}
+#view .basket .line .qty{flex:none}
 #view .basket select{padding:.65rem .8rem;border-radius:.8rem;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:var(--panel);color:inherit}
 
+/* Nothing may be wider than the screen it is on */
+.sec :is(h2,h3,p,b,summary,.btn,.lk,.chips button,.txt),#menu>*{overflow-wrap:anywhere;hyphens:auto;min-width:0}
+.btn,.chips button{max-width:100%}
+.in:has(>.mid),body[data-layout=full] .in,.side>.fix .in,.mid{grid-template-columns:minmax(0,1fr)}
+.seek>*,.choice{max-width:100%}
+#site .count4 b{font-size:clamp(.9rem,4.6cqi,2.7rem);overflow-wrap:normal;hyphens:none}
+@container (max-width:480px){#site .count4{grid-template-columns:repeat(2,minmax(0,1fr))}#site .count4 b{font-size:clamp(.9rem,9cqi,2.7rem)}}
 /* Favorites, price list, slideshow, tabs */
 .fav{position:absolute;top:1.4rem;right:1.4rem;z-index:3;width:2.75rem;height:2.75rem;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--panel);color:var(--accent);box-shadow:1px 3px 8px rgb(0 0 0/.3),inset 1px 1px 1px rgb(255 255 255/.5)}
 [data-act=fav][aria-pressed=true] .i{fill:currentColor}
@@ -330,9 +344,9 @@ form.mail .pair input[type=date]{padding-inline:.6rem}
 .flip button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .slides .shot{aspect-ratio:16/9}
 .slides .say{text-align:center;margin-top:1rem;min-height:3.4em}
-.prices{display:grid;gap:1.8rem;text-align:left}
+.prices{display:grid;grid-template-columns:minmax(0,1fr);gap:1.8rem;text-align:left;overflow-wrap:anywhere}
 .prices h3{margin-bottom:.6rem}
-.pl{display:grid;grid-template-columns:auto minmax(1rem,1fr) auto;gap:0 .6rem;align-items:baseline;padding:.45rem 0}
+.pl{display:grid;grid-template-columns:minmax(0,auto) minmax(1rem,1fr) minmax(0,auto);gap:0 .6rem;align-items:baseline;padding:.45rem 0}
 .pl b{overflow-wrap:anywhere}
 .pl i{border-bottom:2px dotted color-mix(in srgb,var(--ink) 45%,transparent)}
 .pl span{font-weight:700}
